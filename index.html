@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula de Introdução: O Seu Guia para o Sucesso - Francês</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fontes Google (Playfair para títulos, Inter para leitura limpa) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --france-blue: #0055A4;
+            --france-red: #EF4135;
+            --france-white: #FFFFFF;
+            --text-dark: #1f2937;
+            --bg-color: #f3f4f6;
+            --card-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--bg-color); 
+            color: var(--text-dark); 
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        .title-font { font-family: 'Playfair Display', serif; }
+        .fr-blue-text { color: var(--france-blue); }
+        .fr-red-text { color: var(--france-red); }
+
+        /* Container Principal com margens seguras para Mobile */
+        .page-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background: white;
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+        }
+
+        /* Botão Menu (Topo e Rodapé) */
+        .menu-btn {
+            display: block;
+            background-color: var(--text-dark);
+            color: #fff;
+            text-align: center;
+            padding: 15px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1em;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+            box-shadow: var(--card-shadow);
+        }
+        .menu-btn:hover {
+            background-color: var(--france-blue);
+            transform: translateY(-2px);
+        }
+
+        /* Cabeçalho da Aula */
+        .lesson-header { 
+            padding: 2rem 1.5rem; 
+            background: linear-gradient(to bottom right, #f0f5ff, #e0ebff);
+            border-left: 8px solid var(--france-blue); 
+            text-align: center; 
+            border-radius: 12px; 
+            margin-bottom: 2.5rem;
+        }
+        .lesson-header h2 { font-size: 1.2rem; color: var(--france-red); font-weight: 700; text-transform: uppercase; letter-spacing: 1px;}
+        .lesson-header h1 { font-size: 2.4rem; color: var(--france-blue); margin: 0.5rem 0; line-height: 1.2; }
+        .lesson-header p { font-size: 1.05rem; color: #4b5563; margin-top: 1rem; }
+
+        /* Títulos de Seção */
+        .section-header { 
+            font-family: 'Playfair Display', serif; 
+            font-size: 1.8rem; 
+            color: var(--france-blue); 
+            border-bottom: 3px solid var(--france-blue); 
+            padding-bottom: 0.5rem; 
+            margin-top: 2.5rem; 
+            margin-bottom: 1.5rem; 
+            display: flex; 
+            align-items: center; 
+        }
+        .section-header span { font-size: 2rem; margin-right: 0.8rem; }
+
+        /* Caixas de Texto (Gramática/Dicas) */
+        .grammar-box { 
+            background-color: #f9fafb; 
+            border: 1px solid #e5e7eb; 
+            border-radius: 12px; 
+            padding: 1.5rem; 
+            margin-bottom: 1.5rem; 
+        }
+        .grammar-box h4 { 
+            font-family: 'Playfair Display', serif; 
+            font-size: 1.4rem; 
+            color: var(--france-blue); 
+            margin-top: 0; 
+            margin-bottom: 1rem; 
+        }
+
+        /* ========================================================
+           GRID RESPONSIVO DE CARDS (Substitui as Tabelas Antigas)
+           ======================================================== */
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: 1fr; /* 1 coluna no mobile */
+            gap: 15px;
+            margin-top: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+        @media (min-width: 600px) {
+            .vocab-grid { grid-template-columns: 1fr 1fr; } /* 2 colunas no desktop/tablet */
+        }
+
+        .vocab-item {
+            background-color: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 16px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            border-left: 4px solid var(--france-blue);
+        }
+
+        /* Topo do Card: Exemplo em Francês + Botão de Áudio */
+        .vocab-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #f3f4f6;
+        }
+        .vocab-fr {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+        .vocab-ipa-word {
+            display: block;
+            font-family: Consolas, monospace;
+            font-size: 0.9rem;
+            color: var(--france-red);
+            margin-top: 2px;
+        }
+        
+        /* Botão de Áudio */
+        .audio-btn {
+            background-color: #f0f5ff;
+            border: 1px solid #dbeafe;
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            flex-shrink: 0;
+            color: var(--france-blue);
+        }
+        .audio-btn:hover, .audio-btn:active {
+            background-color: var(--france-blue);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        /* Detalhes do Card: Símbolo, Som PT e Dicas */
+        .vocab-details {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .vocab-symbol {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--france-blue);
+        }
+        .vocab-pt {
+            font-size: 0.9rem;
+            color: #4b5563;
+        }
+        .vocab-tip {
+            font-size: 0.85rem;
+            color: #6b7280;
+            font-style: italic;
+            background: #f9fafb;
+            padding: 6px;
+            border-radius: 4px;
+            margin-top: 4px;
+        }
+
+        /* Rodapé */
+        .page-footer { margin-top: 3rem; padding-top: 1rem; text-align: center; }
+        .footer-line { display: flex; height: 4px; width: 100%; margin-top: 1rem; }
+    </style>
+</head>
+<body>
+
+    <div class="page-container">
+        
+        <!-- Botão Voltar ao Menu (TOPO) -->
+        <a href="https://espaco-liberdade.github.io/FRA/" class="menu-btn">
+            ⬅ VOLTAR AO MENU PRINCIPAL
+        </a>
+
+        <!-- Secção 1: Apresentação da Aula -->
+        <header class="lesson-header">
+            <h2>Aula 0 - Introdução</h2>
+            <h1 class="title-font">O Seu Guia para o Sucesso</h1>
+            <p>Bem-vindo(a) à <strong>Apostila de Francês Completa</strong>! Antes de mergulhar na Aula 1, leia esta introdução com atenção. Ela foi desenhada para lhe dar todas as ferramentas e dicas necessárias para tirar o máximo proveito desta jornada, do A1 ao C2.</p>
+        </header>
+
+        <!-- Secção 2: Como Utilizar a Apostila -->
+        <section>
+            <h3 class="section-header"><span>🚀</span>Como Utilizar esta Apostila</h3>
+            <div class="grammar-box">
+                <h4>O Caminho para a Fluência</h4>
+                <p>Aprender uma língua sozinho exige disciplina e uma abordagem ativa. Siga estes conselhos para otimizar o seu estudo:</p> 
+                <ol class="list-decimal pl-5 space-y-3 mt-4 text-gray-700">
+                    <li><strong>Seja Consistente:</strong> É preferível estudar 30 minutos todos os dias do que 4 horas apenas ao fim de semana. A regularidade é a chave para a memorização.</li>
+                    <li><strong>Seja Ativo:</strong> Não se limite a ler. Fale em voz alta! Repita as frases, clique no ícone de som 🔊 para ouvir a pronúncia nativa e tente imitar a entoação. Faça todos os exercícios.</li>
+                    <li><strong>Abrace a Fonética (IPA):</strong> A pronúncia francesa pode ser desafiadora. Nesta introdução, explicamos todos os símbolos fonéticos (IPA). Consulte esta secção sempre que tiver dúvidas. É a sua ferramenta secreta para uma pronúncia perfeita.</li>
+                    <li><strong>Contexto é Tudo:</strong> Preste atenção aos textos e diálogos. Eles mostram como a gramática e o vocabulário são usados em situações reais. Tente compreender o sentido geral antes de procurar cada palavra que não conhece.</li> 
+                    <li><strong>Reveja Regularmente:</strong> Antes de começar uma nova aula, dedique 5 a 10 minutos a rever rapidamente a aula anterior. A repetição espaçada é fundamental para a aprendizagem a longo prazo.</li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Secção 3: O Método IPA -->
+        <section>
+            <h3 class="section-header"><span>💡</span>Conheça o Método IPA</h3> 
+            <div class="grammar-box">
+                <p>Esta apostila foi construída sobre um método que batizámos de "IPA", focado em três pilares fundamentais para o autodidata:</p> 
+                <ul class="list-disc pl-5 space-y-3 mt-4 text-gray-700">
+                    <li><strong>(I) Imersão Temática:</strong> Cada uma das 50 aulas mergulha num tema específico do quotidiano. Em vez de aprender regras gramaticais isoladas, irá aplicá-las imediatamente num contexto prático (fazer compras, ir ao médico, participar numa reunião), o que torna a aprendizagem mais significativa e fácil de reter.</li>
+                    <li><strong>(P) Pronúncia Precisa:</strong> A dificuldade número um para muitos estudantes de francês é a pronúncia. O nosso método ataca este problema de frente. Todas as frases e palavras de vocabulário vêm com um link para ouvir a pronúncia, a transcrição fonética internacional (IPA) para rigor técnico, e uma pronúncia simplificada para o ajudar nos primeiros passos.</li>
+                    <li><strong>(A) Aplicação Prática:</strong> A teoria só tem valor quando é posta em prática. Cada aula contém dezenas de frases de exemplo, um texto para interpretação contextual e uma secção de exercícios práticos para consolidar o que aprendeu. O objetivo é que, no final de cada aula, se sinta capaz de <strong>usar</strong> o que aprendeu.</li>
+                </ul>
+            </div>
+        </section>
+        
+        <!-- Secção 4: Guia de Símbolos Fonéticos (Convertido para Mobile-First Cards) -->
+        <section>
+            <h3 class="section-header"><span>🗣️</span>Guia de Símbolos Fonéticos (IPA)</h3>
+            <p class="mb-6">Não se assuste! O Alfabeto Fonético Internacional (IPA) é o seu melhor amigo para uma pronúncia exata. Consulte esta secção sempre que vir um símbolo que não reconhece. <strong>Clique no ícone de áudio para escutar o exemplo em francês.</strong></p>
+            
+            <!-- VOGAIS -->
+            <h4 class="title-font text-2xl text-center fr-blue-text mt-8 mb-2">Vogais (Les Voyelles)</h4>
+            <div class="vocab-grid">
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">paris <span class="vocab-ipa-word">/pa.ʁi/</span></div>
+                        <button class="audio-btn" onclick="playAudio('paris')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-symbol">Símbolo IPA: [a]</div>
+                        <div class="vocab-pt"><strong>Som (PT):</strong> Como em "pá" ou "lá"</div>
+                        <div class="vocab-tip">Dica: Um "a" aberto e claro.</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">été <span class="vocab-ipa-word">/e.te/</span></div>
+                        <button class="audio-btn" onclick="playAudio('été')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-symbol">Símbolo IPA: [e]</div>
+                        <div class="vocab-pt"><strong>Som (PT):</strong> Como em "dedo" (fechado)</div>
+                        <div class="vocab-tip">Dica: Um "e" fechado, sem acento agudo.</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">mère <span class="vocab-ipa-word">/mɛʁ/</span></div>
+                        <button class="audio-btn" onclick="playAudio('mère')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-symbol">Símbolo IPA: [ɛ]</div>
+                        <div class="vocab-pt"><strong>Som (PT):</strong> Como em "café" (aberto)</div>
+                        <div class="vocab-tip">Dica: Um "e" aberto e claro.</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">vie <span class="vocab-ipa-word">/vi/</span></div>
+                        <button class="audio-btn" onclick="playAudio('vie')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-symbol">Símbolo IPA: [i]</div>
+                        <div class="vocab-pt"><strong>Som (PT):</strong> Como em "vi"</div>
+                        <div class="vocab-tip">Dica: Igual ao português.</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">mot <span class="vocab-ipa-word">/mo/</span></div>
+                        <button class="audio-btn" onclick="playAudio('mot')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-symbol">Símbolo IPA: [o]</div>
+                        <div class="vocab-pt"><strong>Som (PT):</strong> Como em "avô" (fechado)</div>
+                        <div class="vocab-tip">Dica: Lábios arredondados, som fechado.</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">pomme <span class="vocab-ipa-word">/pɔm/</span></div>
+                        <button class="audio-btn" onclick="playAudio('pomme')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-symbol">Símbolo IPA: [ɔ]</div>
+                        <div class="vocab-pt"><strong>Som (PT):</strong> Como em "avó" (aberto)</div>
+                        <div class="vocab-tip">Dica: Lábios arredondados, som aberto.</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">vous <span class="vocab-ipa-word">/vu/</span></div>
+                        <button class="audio-btn" onclick="playAudio('vous')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-symbol">Símbolo IPA: [u]</div>
+                        <div class="vocab-pt"><strong>Som (PT):</strong> Como em "tu"</div>
+                        <div class="vocab-tip">Dica: Igual ao português.</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">tu <span class="vocab-ipa-word">/ty/</span></div>
+                        <button class="audio-btn" onclick="playAudio('tu')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-symbol">Símbolo IPA: [y]</div>
+                        <div class="vocab-pt text-red-600 font-semibold">Som (PT): Não existe em PT.</div>
+                        <div class="vocab-tip">Dica: Faça bico para dizer "u", mas diga o som "i".</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">deux <span class="vocab-ipa-word">/dø/</span></div>
+                        <button class="audio-btn" onclick="playAudio('deux')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-symbol">Símbolo IPA: [ø]</div>
+                        <div class="vocab-pt text-red-600 font-semibold">Som (PT): Não existe em PT.</div>
+                        <div class="vocab-tip">Dica: Faça bico para dizer "o" (fechado), mas diga o som "e" (fechado).</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">sœur <span class="vocab-ipa-word">/sœʁ/</span></div>
+                        <button class="audio-btn" onclick="playAudio('sœur')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-symbol">Símbolo IPA: [œ]</div>
+                        <div class="vocab-pt text-red-600 font-semibold">Som (PT): Não existe em PT.</div>
+                        <div class="vocab-tip">Dica: Faça bico para dizer "o" (aberto), mas diga o som "e" (aberto).</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">le <span class="vocab-ipa-word">/lə/</span></div>
+                        <button class="audio-btn" onclick="playAudio('le')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-symbol">Símbolo IPA: [ə]</div>
+                        <div class="vocab-pt"><strong>Som (PT):</strong> Som "e" mudo, quase inaudível.</div>
+                        <div class="vocab-tip">Dica: Um som muito curto e neutro, como o "e" em "de".</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">vent <span class="vocab-ipa-word">/vɑ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio('vent')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-symbol">Símbolo IPA: [ɑ̃]</div>
+                        <div class="vocab-pt"><strong>Som (PT):</strong> Como em "canto" (nasal)</div>
+                        <div class="vocab-tip">Dica: Som "a" aberto, com o ar a sair pelo nariz.</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">bon <span class="vocab-ipa-word">/bɔ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio('bon')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-symbol">Símbolo IPA: [ɔ̃]</div>
+                        <div class="vocab-pt"><strong>Som (PT):</strong> Como em "ponte" (nasal)</div>
+                        <div class="vocab-tip">Dica: Som "o" aberto e nasal.</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">vin <span class="vocab-ipa-word">/vɛ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio('vin')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-symbol">Símbolo IPA: [ɛ̃]</div>
+                        <div class="vocab-pt"><strong>Som (PT):</strong> Como em "tinta" (nasal)</div>
+                        <div class="vocab-tip">Dica: Som "e" aberto e nasal.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEMIVOGAIS -->
+            <h4 class="title-font text-2xl text-center fr-blue-text mt-8 mb-2">Semivogais (Les Semi-voyelles)</h4>
+            <div class="vocab-grid">
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">fille <span class="vocab-ipa-word">/fij/</span></div>
+                        <button class="audio-btn" onclick="playAudio('fille')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-symbol">Símbolo IPA: [j]</div>
+                        <div class="vocab-pt"><strong>Som (PT):</strong> Como o "i" em "pai"</div>
+                        <div class="vocab-tip">Dica: Um "i" muito rápido antes de outra vogal.</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">oui <span class="vocab-ipa-word">/wi/</span></div>
+                        <button class="audio-btn" onclick="playAudio('oui')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-symbol">Símbolo IPA: [w]</div>
+                        <div class="vocab-pt"><strong>Som (PT):</strong> Como o "u" em "pau"</div>
+                        <div class="vocab-tip">Dica: Um "u" muito rápido antes de outra vogal.</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">huit <span class="vocab-ipa-word">/ɥit/</span></div>
+                        <button class="audio-btn" onclick="playAudio('huit')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-symbol">Símbolo IPA: [ɥ]</div>
+                        <div class="vocab-pt text-red-600 font-semibold">Som (PT): Não existe em PT.</div>
+                        <div class="vocab-tip">Dica: Um som [y] muito rápido antes de outra vogal.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CONSOANTES -->
+            <h4 class="title-font text-2xl text-center fr-blue-text mt-8 mb-2">Consoantes (Les Consonnes)</h4>
+            <div class="vocab-grid">
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">papa, bon, table, dire <span class="vocab-ipa-word">Exemplos Gerais</span></div>
+                        <button class="audio-btn" onclick="playAudio('papa, bon, table, dire')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-symbol">Símbolos: [p], [b], [t], [d], [k], [ɡ], [f], [v], [s], [z], [l], [m], [n]</div>
+                        <div class="vocab-pt"><strong>Som (PT):</strong> Iguais ao português.</div>
+                        <div class="vocab-tip">Observações: Sem diferenças significativas.</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">chat <span class="vocab-ipa-word">/ʃa/</span></div>
+                        <button class="audio-btn" onclick="playAudio('chat')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-symbol">Símbolo IPA: [ʃ]</div>
+                        <div class="vocab-pt"><strong>Som (PT):</strong> Como em "chave"</div>
+                        <div class="vocab-tip">Observações: Som "ch".</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">je <span class="vocab-ipa-word">/ʒə/</span></div>
+                        <button class="audio-btn" onclick="playAudio('je')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-symbol">Símbolo IPA: [ʒ]</div>
+                        <div class="vocab-pt"><strong>Som (PT):</strong> Como em "janela"</div>
+                        <div class="vocab-tip">Observações: Som "j".</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Paris <span class="vocab-ipa-word">/pa.ʁi/</span></div>
+                        <button class="audio-btn" onclick="playAudio('Paris')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-symbol">Símbolo IPA: [ʁ]</div>
+                        <div class="vocab-pt"><strong>Som (PT):</strong> "rr" arrastado na garganta.</div>
+                        <div class="vocab-tip">Observações: Som "r" gutural, típico do francês.</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">montagne <span class="vocab-ipa-word">/mɔ̃.taɲ/</span></div>
+                        <button class="audio-btn" onclick="playAudio('montagne')">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-symbol">Símbolo IPA: [ɲ]</div>
+                        <div class="vocab-pt"><strong>Som (PT):</strong> Como em "ninho"</div>
+                        <div class="vocab-tip">Observações: Som "nh".</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Conclusão -->
+        <section>
+            <h3 class="section-header"><span>🏁</span>Próximos Passos</h3>
+            <div class="grammar-box">
+                <p>Agora que está familiarizado com a estrutura da apostila e os seus recursos, está pronto para começar a sua aventura. Lembre-se dos conselhos, use as ferramentas de pronúncia e, acima de tudo, divirta-se com o processo.</p>
+                <p class="font-bold text-center mt-4 text-xl fr-blue-text font-serif italic">Bonne chance et bon apprentissage !</p>
+            </div>
+        </section>
+
+        <!-- Botão Voltar ao Menu (RODAPÉ) -->
+        <a href="https://espaco-liberdade.github.io/FRA/" class="menu-btn mt-8">
+            ⬅ VOLTAR AO MENU PRINCIPAL
+        </a>
+
+        <!-- Rodapé Visual -->
+        <footer class="page-footer">
+            <p class="text-xs text-gray-500">Apostila de Francês Completa - Aula de Introdução</p>
+            <div class="footer-line">
+                <div style="width: 33.33%; background-color: var(--france-blue);"></div>
+                <div style="width: 33.33%; background-color: white;"></div>
+                <div style="width: 33.33%; background-color: var(--france-red);"></div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- SCRIPT DE ÁUDIO (Web Speech API Otimizada) -->
+    <script>
+        let voices = [];
+        
+        // Função para carregar as vozes do sistema
+        function loadVoices() { 
+            voices = window.speechSynthesis.getVoices(); 
+        }
+        
+        // Gatilho essencial para carregamento assíncrono no Mobile/Android
+        if (window.speechSynthesis.onvoiceschanged !== undefined) {
+            window.speechSynthesis.onvoiceschanged = loadVoices;
+        }
+        
+        // Tentativa de carregamento imediato
+        loadVoices();
+
+        // Função de disparo do Áudio Nativo
+        function playAudio(text) {
+            if ('speechSynthesis' in window) {
+                // Cancela o áudio atual caso o aluno clique rapidamente em outro
+                window.speechSynthesis.cancel();
+
+                // Converte para minúsculas para otimizar leitura silábica/fonética (Conforme sua lógica)
+                const textToRead = text.toLowerCase();
+                const utterance = new SpeechSynthesisUtterance(textToRead);
+                
+                // Força o idioma para FRANCÊS
+                utterance.lang = 'fr-FR'; 
+                utterance.rate = 0.85; // Velocidade ideal para aprendizagem
+
+                // Recarrega vozes se a array estiver vazia (bug comum no Android)
+                if (voices.length === 0) {
+                    voices = window.speechSynthesis.getVoices();
+                }
+                
+                // LÓGICA DE SELEÇÃO INTELIGENTE DE VOZ (Anti-sotaque Português)
+                // 1. Procura por vozes Premium/Google nativas do sistema em Francês
+                let targetVoice = voices.find(voice => 
+                    voice.lang === 'fr-FR' && (voice.name.includes('Premium') || voice.name.includes('Google') || voice.name.includes('Enhanced') || voice.name.includes('Thomas') || voice.name.includes('Marie'))
+                );
+
+                // 2. Se não achar Premium, pega qualquer voz que não seja um "serviço local" (evita vozes robóticas fracas)
+                if (!targetVoice) {
+                    targetVoice = voices.find(voice => voice.lang === 'fr-FR' && !voice.localService);
+                }
+
+                // 3. Fallback 1: Qualquer voz exata 'fr-FR'
+                if (!targetVoice) {
+                    targetVoice = voices.find(voice => voice.lang === 'fr-FR');
+                }
+
+                // 4. Fallback 2: Qualquer voz que comece com 'fr' (ex: fr-CA - Francês do Canadá)
+                if (!targetVoice) {
+                    targetVoice = voices.find(voice => voice.lang.startsWith('fr'));
+                }
+
+                // Aplica a voz encontrada
+                if (targetVoice) {
+                    utterance.voice = targetVoice;
+                }
+
+                // Toca o áudio
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert("Desculpe, a tecnologia de áudio não é suportada no seu navegador. Tente utilizar o Google Chrome ou Safari.");
+            }
+        }
+    </script>
+</body>
+</html>
